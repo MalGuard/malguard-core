@@ -18,7 +18,7 @@ consent before setting this flag. Merely configuring an API key is not consent.
 
 An enabled lookup sends the full supplied URL, including its path and query, to
 abuse.ch. URLs can contain confidential identifiers and tokens. Do not enable
-lookup for sensitive URLs. URLs containing username/password fields are rejected.
+lookup for sensitive URLs. URLs containing username/password fields or fragments are rejected before credentials are read.
 The service uses the existing abuse.ch credential store, sends the key only in
 the `Auth-Key` header, and refuses redirects. It does not log indicators,
 credentials, response bodies, or exception messages, or cache URL results.
@@ -35,8 +35,7 @@ All results contain `provider: 'urlhaus'`, a source attribution URL, and `status
 | `invalid_response` | The response was malformed, too large, or inconsistent. |
 | `not_checked` | Consent was absent or the indicator failed local validation. |
 
-Matched results require a positive record ID: a decimal string containing at least one nonzero
-digit, or a safe positive integer. All-zero string IDs are invalid responses.
+Matched results require a positive record ID: a 1–20 digit decimal string representing a safe positive integer, or a safe positive integer. All-zero string IDs are invalid responses.
 They include a URLhaus reference, upstream URL status and threat, and the upstream
 `date_added` as `upstreamTimestamp` only when its format and
 calendar/time values are valid (otherwise `null`). The timestamp is when the record was added, not a
@@ -63,3 +62,6 @@ API request, malware download, or sensitive user data is needed.
 API reference: https://urlhaus-api.abuse.ch/ (URL information query, reviewed
 October 25, 2026). The adapter uses the documented POST `/v1/url/` endpoint and
 form field `url`. Check abuse.ch's current access and fair-use terms before deployment.
+
+Missing or null options mean no consent. URLs containing a fragment, including an empty fragment, are rejected locally before reading credentials. Record IDs are limited to 1–20 decimal digits and a positive safe integer; references use the normalized number. Any extra key beside query_status makes no_results contradictory. Upstream invalid_url maps to not_checked/invalid_url.
+

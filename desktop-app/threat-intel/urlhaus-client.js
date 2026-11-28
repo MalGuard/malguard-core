@@ -9,7 +9,7 @@ function result(status, reason, metadata = {}) {
 
 // URLhaus IDs may be decimal strings or safe positive integers, never arrays or objects.
 function validRecordId(id) {
-  return (typeof id === 'string' && /^\d+$/.test(id) && /[1-9]/.test(id)) ||
+  return (typeof id === 'string' && /^\d{1,20}$/.test(id) && Number.isSafeInteger(Number(id)) && Number(id) > 0) ||
     (typeof id === 'number' && Number.isSafeInteger(id) && id > 0);
 }
 
@@ -40,13 +40,13 @@ class UrlhausClient {
 
   async lookupUrl(indicator, options = {}) {
     // Consent is required per lookup, even when the caller holds a configured key.
-    if (options.consent !== true) return result('not_checked', 'consent_required');
+    if (options?.consent !== true) return result('not_checked', 'consent_required');
     if (typeof indicator !== 'string' || indicator.length > 8192) {
       return result('not_checked', 'invalid_url');
     }
     let parsed;
     try { parsed = new URL(indicator); } catch (_) { return result('not_checked', 'invalid_url'); }
-    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password ||
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || indicator.includes('#') ||
         indicator !== indicator.trim() || /[\u0000-\u0020\u007f]/.test(indicator)) {
       return result('not_checked', 'invalid_url');
     }
@@ -133,12 +133,12 @@ class UrlhausClient {
     }
     if (payload.query_status === 'no_results') {
       // An upstream contradiction must never be presented as a negative lookup.
-      const matchedFields = ['id', 'url', 'url_status', 'threat', 'date_added'];
-      if (matchedFields.some((field) => Object.hasOwn(payload, field))) {
+      if (Object.keys(payload).some((field) => field !== 'query_status')) {
         return result('invalid_response', 'unexpected_shape');
       }
       return result('no_match');
     }
+    if (payload.query_status === 'invalid_url') return result('not_checked', 'invalid_url');
     if (['no_api_key', 'invalid_api_key', 'user_blacklisted'].includes(payload.query_status)) {
       return result('unavailable', 'authentication_failed');
     }
@@ -149,7 +149,7 @@ class UrlhausClient {
     }
     // Return only allowlisted metadata. Never echo submitted URLs, keys, or raw responses.
     return result('matched', null, {
-      reference: SOURCE + 'url/' + payload.id + '/',
+      reference: SOURCE + 'url/' + Number(payload.id) + '/',
       urlStatus: payload.url_status,
       threat: payload.threat,
       upstreamTimestamp: validUpstreamTimestamp(payload.date_added) ? payload.date_added : null,
@@ -158,3 +158,4 @@ class UrlhausClient {
 }
 
 module.exports = { UrlhausClient };
+

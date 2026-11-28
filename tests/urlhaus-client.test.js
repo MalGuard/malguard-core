@@ -192,7 +192,7 @@ test('positive URLhaus IDs retain string and numeric compatibility', async () =>
   for (const id of [1, 123, Number.MAX_SAFE_INTEGER, '1', '123', '000123', '10']) {
     const actual = await lookup(client(async () => response({ ...hit, id })));
     assert.equal(actual.status, 'matched', 'unexpected rejected id: ' + id);
-    assert.equal(actual.reference, 'https://urlhaus.abuse.ch/url/' + id + '/');
+    assert.equal(actual.reference, 'https://urlhaus.abuse.ch/url/' + Number(id) + '/');
   }
 });
 
@@ -233,4 +233,26 @@ test('ordinary no_results response stays no_match', async () => {
   const actual = await lookup(client(async () => response({ query_status: 'no_results' })));
   assert.equal(actual.status, 'no_match');
   assert.equal(actual.safe, undefined);
+});
+
+
+test('review hardening regressions', async () => {
+  const forbidden = () => { throw Error('unexpected access'); };
+  const c = client(forbidden, { authKeyProvider: forbidden });
+  const service = new ThreatIntelService({ urlhausClient: c, credentials: {}, client: {}, cache: {} });
+  for (const target of [c, service]) {
+    for (const options of [null, undefined, {}]) {
+      assert.equal((await target.lookupUrl(URL_FIXTURE, options)).reason, 'consent_required');
+    }
+  }
+  for (const id of ['1'.repeat(100000), '9007199254740992', '000000000000000000001']) {
+    assert.equal((await lookup(client(async () => response({ ...hit, id })))).status, 'invalid_response');
+  }
+  for (const field of ['urlhaus_reference', 'tags', 'payloads', 'host', 'blacklists', 'unexpected']) {
+    assert.equal((await lookup(client(async () => response({ query_status: 'no_results', [field]: null })))).status, 'invalid_response');
+  }
+  for (const fragment of ['#access_token=synthetic', '#']) {
+    assert.equal((await lookup(c, URL_FIXTURE + fragment)).reason, 'invalid_url');
+  }
+  assert.equal((await lookup(client(async () => response({ query_status: 'invalid_url' })))).reason, 'invalid_url');
 });

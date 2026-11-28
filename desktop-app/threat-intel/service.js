@@ -31,7 +31,7 @@ class ThreatIntelService {
 
   // Separate from file-hash results and scanner verdicts pending interface review.
   async lookupUrl(url, options = {}) {
-    return this.urlhausClient.lookupUrl(url, { consent: options.consent === true });
+    return this.urlhausClient.lookupUrl(url, { consent: options?.consent === true });
   }
 
   _triggerRecentSyncIfDue(force = false) {
@@ -139,3 +139,4 @@ class ThreatIntelService {
 }
 
 module.exports = { ThreatIntelService };
+
