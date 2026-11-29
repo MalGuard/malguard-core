@@ -2,6 +2,10 @@
 
 This document separates the GTA Guard product release, the engine identifier, and the independently versioned MalGuard Core source package. These values describe different things and must not be substituted for one another.
 
+## Canonical public product release record
+
+The official website's [`release/gta-guard-windows.json`](https://github.com/MalGuard/malguard.github.io/blob/main/release/gta-guard-windows.json) is the single source of truth for the currently advertised GTA Guard Windows product version, engine, build, installer URL, checksum and distribution status. The [official download page](https://malguard.site/download.html) is the canonical user-facing download destination. GitHub READMEs, badges, press materials and external directory listings must derive their current product claims from that manifest; historical release assets and independently versioned Core packages must retain their actual versions. A GitHub release mirror may be published only after verifying the exact installer bytes against the manifest and reviewing the applicable release controls. Never relabel an old binary or enable a disabled publication workflow merely to align version strings.
+
 ## Current identifiers and evidence
 
 | Identifier | Observed value | Evidence | Interpretation |
