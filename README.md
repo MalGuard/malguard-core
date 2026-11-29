@@ -6,11 +6,15 @@
 [![OpenSSF Best Practices Passing](https://www.bestpractices.dev/projects/16122/badge)](https://www.bestpractices.dev/projects/16122)
 [![Windows release-candidate workflow](https://github.com/MalGuard/malguard-core/actions/workflows/windows-release-candidate.yml/badge.svg?branch=main)](https://github.com/MalGuard/malguard-core/actions/workflows/windows-release-candidate.yml)
 [![Source version](https://img.shields.io/badge/source-0.8.0--beta.7-informational.svg)](DESKTOP-VERSION)
-[![Latest published release](https://img.shields.io/github/v/release/MalGuard/malguard-core?include_prereleases)](https://github.com/MalGuard/malguard-core/releases)
+[![GTA Guard Windows 1.3.2](https://img.shields.io/badge/GTA%20Guard%20Windows-1.3.2-blue)](https://malguard.site/download.html)
 
 [Website](https://malguard.site/) · [Documentation](https://malguard.site/docs.html) · [Trust Center](https://malguard.site/trust.html) · [Security policy](SECURITY.md) · [Contributor quickstart](docs/CONTRIBUTOR_QUICKSTART.md)
 
 **OpenSSF Best Practices (Passing):** [View MalGuard Core's Passing badge status and self-assessment](https://www.bestpractices.dev/projects/16122). This badge reflects a project-submitted OpenSSF Best Practices self-assessment; it is **not** an independent security audit, malware-detection certification, or Windows Authenticode code-signing certificate.
+
+## Current GTA Guard Windows release
+
+**GTA Guard 1.3.2 · Windows x64 · Engine 1.2.2.** The official website release manifest records build `MG-1.3.2-WIN64-c9a9d39f2395`. Use the [official download page](https://malguard.site/download.html) for current availability, installer and verification instructions, and the [release manifest](https://malguard.site/release/gta-guard-windows.json) for published release metadata. Older GitHub release assets are historical previews, not the current GTA Guard Windows installer. MalGuard Core source/package and other product versions are separately versioned.
 
 ## MalGuard AI product preview
 
@@ -32,7 +36,7 @@ These browser-only tools live in the [public website source repository](https://
 
 MalGuard is a developing defensive-security project focused on game modifications and other untrusted files. The goal is to surface file, archive, script, and executable risk signals while **failing closed** when evidence, provenance, or required isolation is missing. This repository contains the core and local service for GTA Guard and related components; it is **not** a claim that any file declared clean is guaranteed harmless.
 
-> **Status:** active pre-release source; `package.json` and `DESKTOP-VERSION` identify **0.8.0-beta.7**. Runtime certification, release signing, availability of optional services, and the readiness of a specific distribution are separate gates. Do not equate synthetic tests with production-grade execution isolation.
+> **Core source status (not the GTA Guard product version):** active pre-release source; `package.json` and `DESKTOP-VERSION` identify **0.8.0-beta.7**. Runtime certification, release signing, availability of optional services, and the readiness of a specific distribution are separate gates. Do not equate synthetic tests with production-grade execution isolation.
 
 ## What exists in this repository
 
