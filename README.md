@@ -109,6 +109,17 @@ More entry points: `npm run diagnose` (may exit nonzero when a readiness conditi
 - Runtime isolation, package integrity, Windows release signing, and unsigned-preview distribution have separate controls.
 - Reporting is private-first: see [SECURITY.md](SECURITY.md). Read [PRIVACY.md](PRIVACY.md) and [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
+## Security testing support
+
+<a href="https://4tify.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/4tify-mark-white.svg">
+    <img src="assets/4tify-mark-blue.svg" alt="4Tify" height="48">
+  </picture>
+</a>
+
+Security testing supported by [4Tify](https://4tify.io)
+
 ## Related MalGuard projects
 
 - [MalGuard malware-ai](https://github.com/MalGuard/malware-ai) — a related repository for malware-analysis and AI integration; assess capabilities in its own source and documentation.
