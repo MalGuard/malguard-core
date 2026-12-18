@@ -8,7 +8,7 @@
 [![Source version](https://img.shields.io/badge/source-0.8.0--beta.7-informational.svg)](DESKTOP-VERSION)
 [![GTA Guard Windows 1.3.2](https://img.shields.io/badge/GTA%20Guard%20Windows-1.3.2-blue)](https://malguard.site/download.html)
 
-[Website](https://malguard.site/) · [Documentation](https://malguard.site/docs.html) · [Trust Center](https://malguard.site/trust.html) · [Security policy](SECURITY.md) · [Contributor quickstart](docs/CONTRIBUTOR_QUICKSTART.md)
+[Website](https://malguard.site/) · [Documentation](https://malguard.site/docs.html) · [Trust Center](https://malguard.site/trust.html) · [Security policy](SECURITY.md) · [Contributor quickstart](docs/CONTRIBUTOR_QUICKSTART.md) · [Open Source Alternative](https://opensourcealternative.dev/)
 
 **OpenSSF Best Practices (Passing):** [View MalGuard Core's Passing badge status and self-assessment](https://www.bestpractices.dev/projects/16122). This badge reflects a project-submitted OpenSSF Best Practices self-assessment; it is **not** an independent security audit, malware-detection certification, or Windows Authenticode code-signing certificate.
 
